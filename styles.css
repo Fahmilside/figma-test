@@ -1,0 +1,284 @@
+/* ─── Reset & base ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: #f0f0eb;
+  font-family: 'Manrope', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.stage {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.label-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+/* ─── Shared card shell ──────────────────────────────────── */
+.card {
+  width: 318px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+
+/* ════════════════════════════════════════════════════════════
+   ORIGINAL
+   ════════════════════════════════════════════════════════════ */
+.card--original {
+  background: #3e4e46;
+  display: flex;
+  flex-direction: column;
+}
+
+.card__image-wrap {
+  width: 100%;
+  height: 316px;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__body--original {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 15px 22px;
+}
+
+.card__headline--original {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.13;
+  letter-spacing: 0.02em;
+}
+
+.card__footer--original {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.card__terms--original {
+  font-size: 10px;
+  font-weight: 400;
+  color: #c7cebf;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.card__cta--original {
+  width: 208px;
+  height: 56px;
+  background: #ffffff;
+  color: #3e4e46;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+/* ════════════════════════════════════════════════════════════
+   REDESIGN
+   ════════════════════════════════════════════════════════════ */
+.card--redesign {
+  position: relative;
+  background: #2b3830;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero image — full bleed */
+.card__hero {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  flex-shrink: 0;
+}
+
+.card__hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark gradient from bottom so content is always readable */
+.card__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 35%,
+    rgba(33, 46, 39, 0.55) 60%,
+    rgba(27, 38, 32, 0.92) 100%
+  );
+}
+
+/* Urgency badge — top-right */
+.card__badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #e8c84a;
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+
+.card__badge-text {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2b3830;
+}
+
+/* Content panel — overlaps the hero by pulling up with negative margin */
+.card__content {
+  position: relative;
+  background: #2b3830;
+  border-radius: 0 0 8px 8px;
+  padding: 0 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Prize block — pulled up so it overlaps the image */
+.card__prize {
+  margin-top: -52px; /* lifts prize into the image area */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.card__prize-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c7cebf;
+}
+
+.card__prize-amount {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  /* subtle text shadow so it pops off the image */
+  text-shadow: 0 2px 20px rgba(0,0,0,0.45);
+}
+
+.card__prize-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c7cebf;
+  margin-top: 2px;
+}
+
+/* Thin divider line */
+.card__content::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: #e8c84a;
+  border-radius: 2px;
+  margin: 0 auto;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+/* Bottom: CTA + terms */
+.card__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* CTA button */
+.card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  background: #e8c84a;
+  color: #2b3830;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.card__cta:hover {
+  background: #f0d461;
+  transform: translateY(-1px);
+}
+
+.card__cta:active {
+  transform: translateY(0);
+}
+
+.card__cta-arrow {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.card__cta:hover .card__cta-arrow {
+  transform: translateX(3px);
+}
+
+/* Terms */
+.card__terms {
+  font-size: 10px;
+  font-weight: 400;
+  color: #7a8a7f;
+  text-align: center;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
